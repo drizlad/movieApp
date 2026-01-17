@@ -16,3 +16,8 @@ export interface IMovie {
   backdrop_path: string
 }
 
+export interface WatchlistItem {
+  id: number;
+  category: "movie" | "tv";
+  addedAt: number;
+}
