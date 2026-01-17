@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { m } from "framer-motion";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
 
@@ -24,6 +24,7 @@ const WatchlistButton = ({
 }: WatchlistButtonProps) => {
   const { isInWatchlist, addToWatchlist } = useWatchlist();
   const [isAnimating, setIsAnimating] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   const inWatchlist = isInWatchlist(id, category);
 
@@ -42,6 +43,11 @@ const WatchlistButton = ({
 
     // Reset animation state after animation completes
     setTimeout(() => setIsAnimating(false), 300);
+    
+    // Blur the button to remove focus ring after click
+    if (buttonRef.current) {
+      buttonRef.current.blur();
+    }
   };
 
   const sizeClasses = {
@@ -57,6 +63,7 @@ const WatchlistButton = ({
 
   return (
     <button
+      ref={buttonRef}
       type="button"
       onClick={handleClick}
       aria-label={
@@ -66,7 +73,7 @@ const WatchlistButton = ({
         "transition-all duration-300",
         "hover:scale-110 active:scale-95",
         "text-[#ff0000] dark:text-[#ff0000]",
-        "focus:outline-none focus:ring-2 focus:ring-[#ff0000] focus:ring-offset-2 rounded-full p-1",
+        "outline-none focus-visible:ring-2 focus-visible:ring-[#ff0000] focus-visible:ring-offset-2 rounded-full p-1",
         sizeClasses[size],
         className
       )}

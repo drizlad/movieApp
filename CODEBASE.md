@@ -189,7 +189,7 @@ Reusable UI components used throughout the app:
 - **Header**: Top navigation bar with logo, nav links, theme toggle
 - **Footer**: Bottom footer with links
 - **SideBar**: Mobile navigation sidebar
-- **MovieCard**: Card component for displaying movies/TV shows
+- **MovieCard**: Card component for displaying movies/TV shows with integrated watchlist button
 - **Poster**: Large poster image component
 - **Section**: Horizontal scrolling sections (Trending, Top Rated)
 - **VideoModal**: Modal overlay for playing trailers
@@ -199,6 +199,7 @@ Reusable UI components used throughout the app:
 - **Logo**: App logo component
 - **Image**: Optimized image component with lazy loading
 - **ScrollToTop**: Scroll to top on route change
+- **WatchlistButton**: Toggle button for adding/removing items from watchlist (used in MovieCard and Detail pages)
 
 #### 2. **Page Components** (`src/pages/`)
 Top-level route components:
@@ -1048,5 +1049,45 @@ const WatchlistButton = ({ id, category, size = 'md', onToggle }: Props) => {
 
 ---
 
+## 🆕 Recent Updates
+
+### Watchlist Feature Enhancements (Latest)
+
+#### 1. Seamless WatchlistButton Interaction
+- **Issue Fixed**: The watchlist button previously showed a persistent focus ring after clicking, requiring users to click outside to remove it.
+- **Solution**: 
+  - Changed from `focus:ring-2` to `focus-visible:ring-2` to only show focus ring on keyboard navigation
+  - Added automatic blur after click to ensure no focus remains
+  - Improved user experience with seamless mouse click interactions
+
+#### 2. WatchlistButton Integration in MovieCard
+- **Enhancement**: Added watchlist functionality directly to movie cards throughout the app
+- **Implementation**:
+  - WatchlistButton now appears in the top right corner of every MovieCard
+  - Positioned with `absolute` positioning and `z-10` to appear above other elements
+  - Uses `size="sm"` for compact display on cards
+  - Maintains all watchlist functionality (add/remove, animation, state persistence)
+- **Benefits**:
+  - Users can add/remove movies from watchlist from anywhere in the app
+  - No need to navigate to detail page to manage watchlist
+  - Consistent watchlist access across all movie displays (Home, Catalog, Watchlist pages)
+
+#### Component Details
+
+**WatchlistButton** (`src/common/WatchlistButton/index.tsx`):
+- Uses `focus-visible` for keyboard-only focus indication
+- Automatically blurs after click to prevent persistent focus ring
+- Supports three sizes: `sm`, `md`, `lg`
+- Includes smooth animation on state change
+- Fully accessible with ARIA labels
+
+**MovieCard** (`src/common/MovieCard/index.tsx`):
+- Now includes WatchlistButton in top right corner
+- Button positioned absolutely to not interfere with card layout
+- Maintains existing hover overlay and navigation functionality
+- WatchlistButton has higher z-index to ensure visibility
+
+---
+
 **Last Updated**: [Current Date]
-**Version**: 1.0
+**Version**: 1.1
